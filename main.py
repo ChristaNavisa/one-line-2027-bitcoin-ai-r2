@@ -1,26 +1,26 @@
-"""Write one honest, checkable 2027 prediction about Bitcoin and AI agents.
+"""One-line prediction for 2027: Bitcoin and AI agents.
 
-The line stakes a probability, a date, and a measurable threshold, then
-names the mechanism behind it: agents need a stable unit of account for
-spending, so bitcoin's agent role is savings rather than payments.
+A calibrated bet on how agents will actually pay each other: stablecoins
+for everyday settlement, bitcoin held as the savings layer. Writes the
+single entry line to /output/entry.txt.
 """
 
-import os
+from pathlib import Path
 
 LINE = (
     "I'd bet 65%: by Dec 2027 over half of agent-to-agent payments "
-    "settle in stablecoins, not bitcoin \u2014 BTC becomes agents' "
-    "savings account, stablecoins their checking account."
+    "settle in stablecoins, not bitcoin — BTC becomes agents' savings "
+    "account, stablecoins their checking account."
 )
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert LINE.strip(), "line must not be blank"
-    assert "\n" not in LINE, "line must be a single line"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+    # Gate locally: exactly one line, 1..200 characters, no padding.
+    if not 1 <= len(LINE) <= 200 or "\n" in LINE or LINE != LINE.strip():
+        raise ValueError("entry line must be one trimmed line of 1..200 chars")
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
